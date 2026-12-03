@@ -1,45 +1,58 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Preloader from "./components/Preloader";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  const handleEnter = useCallback((withSound) => {
-    if (withSound) {
-      const audio = new Audio("/audios/bgm.mp3");
-      audio.loop = true;
-      audio.play().catch(() => {});
-      audioRef.current = audio;
-    }
-  }, []);
+  const playAudio = () => audioRef.current.play().catch(() => {});
 
-  const handleComplete = useCallback(() => setLoading(false), []);
+  const toggleSound = () =>
+    audioRef.current.paused ? playAudio() : audioRef.current.pause();
 
   useEffect(() => {
     document.body.style.overflow = loading ? "hidden" : "";
-  }, [loading]);
-
-  useEffect(() => {
     if (loading) return;
+
     const lenis = new Lenis();
-    let id;
-    const raf = (time) => {
-      lenis.raf(time);
-      id = requestAnimationFrame(raf);
-    };
-    id = requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
+    const raf = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
     return () => {
-      cancelAnimationFrame(id);
+      gsap.ticker.remove(raf);
       lenis.destroy();
     };
   }, [loading]);
 
   return (
     <>
-      {loading && <Preloader onEnter={handleEnter} onComplete={handleComplete} />}
-      <main className="min-h-screen bg-black text-white"></main>
+      <audio
+        ref={audioRef}
+        src="/audios/bgm.mp3"
+        loop
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      />
+      {loading && (
+        <Preloader
+          onEnter={(withSound) => withSound && playAudio()}
+          onComplete={() => setLoading(false)}
+        />
+      )}
+      <Header playing={playing} onToggleSound={toggleSound} />
+      <main className="min-h-screen bg-black text-white">
+        <Hero />
+      </main>
     </>
   );
 }
