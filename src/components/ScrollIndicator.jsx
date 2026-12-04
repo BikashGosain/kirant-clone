@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
-const IDLE_TIME = 2000;
+const IDLE_TIME = 1000;
 
 export default function ScrollIndicator() {
   const root = useRef(null);
@@ -14,8 +14,8 @@ export default function ScrollIndicator() {
       setVisible(false);
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const footer = document.querySelector("footer");
-        const atFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
+        const main = document.querySelector("main");
+        const atFooter = main && main.getBoundingClientRect().bottom < window.innerHeight;
         setVisible(!atFooter);
       }, IDLE_TIME);
     };
@@ -55,9 +55,8 @@ export default function ScrollIndicator() {
   return (
     <div
       ref={root}
-      className={`fixed bottom-7 left-1/2 z-30 -translate-x-1/2 drop-shadow-[0_0_4px_rgba(0,0,0,0.9)] transition-all duration-500 ${
-        visible ? "visible opacity-100" : "invisible opacity-0"
-      }`}
+      className={`fixed bottom-7 left-1/2 z-30 -translate-x-1/2 drop-shadow-[0_0_4px_rgba(0,0,0,0.9)] transition-all duration-500 ${visible ? "visible opacity-100" : "invisible opacity-0"
+        }`}
     >
       <button
         onClick={scrollDown}

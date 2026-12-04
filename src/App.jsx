@@ -65,7 +65,7 @@ export default function App() {
       )}
       <Header playing={playing} onToggleSound={toggleSound} />
       {!loading && <ScrollIndicator />}
-      <main className="min-h-screen bg-black text-white">
+      <main className="relative z-10 min-h-screen bg-black text-white">
         <Hero />
         <Intro />
         <Rooms />
@@ -73,8 +73,8 @@ export default function App() {
         <Experiences />
         <Reels />
         <Reviews />
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 }

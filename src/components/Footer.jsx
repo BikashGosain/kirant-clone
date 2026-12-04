@@ -2,7 +2,7 @@ const LINKS = ["Home", "About", "Rooms & Suites", "Wellness & Spa", "Dining", "H
 
 export default function Footer() {
   return (
-    <footer className="bg-black pt-20 text-white">
+    <footer className="sticky bottom-0 bg-black pt-20 text-white">
       <div className="px-6 md:px-[6vw]">
         <div className="grid gap-12 md:grid-cols-[2fr_1.5fr_1fr]">
           <div>

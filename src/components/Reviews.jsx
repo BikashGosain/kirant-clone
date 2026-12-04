@@ -14,6 +14,7 @@ export default function Reviews() {
   const review = REVIEWS[index];
   const move = (step) => setIndex((i) => (i + step + total) % total);
   const photo = (i) => `/images/reviews/reviews-${i + 1}.webp`;
+  const fade = "transition-opacity duration-700 starting:opacity-0";
 
   return (
     <section className="bg-black px-6 py-16 text-white md:px-[6vw]">
@@ -22,12 +23,19 @@ export default function Reviews() {
       </h2>
 
       <div className="mt-12 grid gap-10 md:grid-cols-[45fr_50fr] md:gap-[5%]">
-        <img src={photo(index)} alt={review.name} className="aspect-[6/5] w-full object-cover" />
+        <img
+          key={index}
+          src={photo(index)}
+          alt={review.name}
+          className={`aspect-[6/5] w-full object-cover ${fade}`}
+        />
 
         <div className="flex flex-col pt-4 md:pt-8">
-          <p className="text-lg leading-relaxed md:text-2xl">{review.quote}</p>
-          <p className="mt-10 text-xl">{review.name}</p>
-          <p className="mt-2 text-sm text-gray-400">{review.date}</p>
+          <div key={index} className={fade}>
+            <p className="text-lg leading-relaxed md:text-2xl">{review.quote}</p>
+            <p className="mt-10 text-xl">{review.name}</p>
+            <p className="mt-2 text-sm text-gray-400">{review.date}</p>
+          </div>
 
           <div className="mt-auto flex items-center gap-2 pt-10">
             {REVIEWS.map((r, i) => (
@@ -35,19 +43,28 @@ export default function Reviews() {
                 key={r.name}
                 onClick={() => setIndex(i)}
                 aria-label={r.name}
-                className={`cursor-pointer border p-1 ${i === index ? "border-white" : "border-transparent opacity-50"}`}
+                className={`cursor-pointer border p-1 transition-all duration-300 ${
+                  i === index ? "border-white" : "border-transparent opacity-50"
+                }`}
               >
                 <img src={photo(i)} alt="" className="size-10 object-cover md:size-14" />
               </button>
             ))}
           </div>
 
-          <div className="mt-8 flex items-center justify-between border-b border-white pb-4">
+          <div className="mt-8 flex items-center justify-between pb-4">
             <span className="text-sm text-gray-400">0{index + 1} / 0{total}</span>
             <div className="flex gap-8 text-2xl">
               <button onClick={() => move(-1)} aria-label="Previous review" className="cursor-pointer">←</button>
               <button onClick={() => move(1)} aria-label="Next review" className="cursor-pointer">→</button>
             </div>
+          </div>
+
+          <div className="h-px bg-white/20">
+            <div
+              className="h-full bg-white transition-[width] duration-700 ease-out"
+              style={{ width: `${((index + 1) / total) * 100}%` }}
+            />
           </div>
         </div>
       </div>
