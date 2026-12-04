@@ -5,6 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Preloader from "./components/Preloader";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import Intro from "./components/Intro";
+import Rooms from "./components/Rooms";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,6 +54,8 @@ export default function App() {
       <Header playing={playing} onToggleSound={toggleSound} />
       <main className="min-h-screen bg-black text-white">
         <Hero />
+        <Intro />
+        <Rooms />
       </main>
     </>
   );
