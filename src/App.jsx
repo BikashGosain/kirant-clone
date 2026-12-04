@@ -10,6 +10,8 @@ import Rooms from "./components/Rooms";
 import Welcome from "./components/Welcome";
 import Experiences from "./components/Experiences";
 import Reels from "./components/Reels";
+import Reviews from "./components/Reviews";
+import Footer from "./components/Footer";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,6 +64,8 @@ export default function App() {
         <Welcome />
         <Experiences />
         <Reels />
+        <Reviews />
+        <Footer />
       </main>
     </>
   );
