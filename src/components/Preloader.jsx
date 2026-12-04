@@ -3,7 +3,7 @@ import gsap from "gsap";
 
 const KEYHOLE = "/images/preloader/key-hole-1.webp";
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-// shape of the opening, in % of the brass hexagon (measured from your recording)
+
 const HOLE = "50,19 67,27.5 67,43.5 59,50 64,75 50,82 36,75 41,50 33,43.5 33,27.5";
 const HOLE_PATH = `M${HOLE.split(" ").join("L")}Z`;
 
@@ -22,7 +22,6 @@ function Digit({ value }) {
     );
 }
 
-// finds where the hexagon sits inside the image, ignoring transparent margins
 function measure(img) {
     const { naturalWidth: w, naturalHeight: h } = img;
     const canvas = document.createElement("canvas");
@@ -113,12 +112,10 @@ export default function Preloader({ onEnter, onComplete }) {
         <div ref={root} className={`fixed inset-0 z-50 overflow-hidden ${box ? "" : "bg-cream"}`}>
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <div className="keyhole relative w-[min(32rem,90vw)]">
-                    {/* cream background with a see-through hole */}
                     <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute overflow-visible" style={box ?? { opacity: 0 }}>
                         <path d={`M-3000,-3000H3100V3100H-3000Z ${HOLE_PATH}`} fillRule="evenodd" className="fill-cream" />
                     </svg>
 
-                    {/* black filling, wiped away on click */}
                     <div className="wipe absolute" style={box ?? { opacity: 0 }}>
                         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full overflow-visible">
                             <polygon points={HOLE} className="cover fill-cream" />

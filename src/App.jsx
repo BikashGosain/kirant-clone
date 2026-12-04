@@ -20,7 +20,13 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  const playAudio = () => audioRef.current.play().catch(() => {});
+  const playAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.play().catch((error) => {
+        console.warn("Audio playback failed:", error);
+      });
+    }
+  };
 
   const toggleSound = () =>
     audioRef.current.paused ? playAudio() : audioRef.current.pause();
