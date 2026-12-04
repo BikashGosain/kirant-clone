@@ -7,6 +7,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Rooms from "./components/Rooms";
+import Welcome from "./components/Welcome";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,6 +57,7 @@ export default function App() {
         <Hero />
         <Intro />
         <Rooms />
+        <Welcome />
       </main>
     </>
   );
