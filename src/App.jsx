@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Preloader from "./components/Preloader";
 import Header from "./components/Header";
+import ScrollIndicator from "./components/ScrollIndicator";
 import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Rooms from "./components/Rooms";
@@ -63,6 +64,7 @@ export default function App() {
         />
       )}
       <Header playing={playing} onToggleSound={toggleSound} />
+      {!loading && <ScrollIndicator />}
       <main className="min-h-screen bg-black text-white">
         <Hero />
         <Intro />
