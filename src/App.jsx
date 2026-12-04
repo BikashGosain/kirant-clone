@@ -8,6 +8,8 @@ import Hero from "./components/Hero";
 import Intro from "./components/Intro";
 import Rooms from "./components/Rooms";
 import Welcome from "./components/Welcome";
+import Experiences from "./components/Experiences";
+import Reels from "./components/Reels";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,6 +60,8 @@ export default function App() {
         <Intro />
         <Rooms />
         <Welcome />
+        <Experiences />
+        <Reels />
       </main>
     </>
   );
