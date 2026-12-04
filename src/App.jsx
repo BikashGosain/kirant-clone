@@ -17,7 +17,9 @@ import Footer from "./components/Footer";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(
+  !sessionStorage.getItem("preloaderShown")
+);
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef(null);
 
@@ -50,31 +52,44 @@ export default function App() {
 
   return (
     <>
-      <audio
-        ref={audioRef}
-        src="/audios/bgm.mp3"
-        loop
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      />
-      {loading && (
-        <Preloader
-          onEnter={(withSound) => withSound && playAudio()}
-          onComplete={() => setLoading(false)}
+        <audio
+            ref={audioRef}
+            src="/audios/bgm.mp3"
+            loop
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
         />
-      )}
-      <Header playing={playing} onToggleSound={toggleSound} />
-      {!loading && <ScrollIndicator />}
-      <main className="relative z-10 min-h-screen bg-black text-white">
-        <Hero />
-        <Intro />
-        <Rooms />
-        <Welcome />
-        <Experiences />
-        <Reels />
-        <Reviews />
-      </main>
-      <Footer />
+
+        {!loading && (
+            <Header
+                playing={playing}
+                onToggleSound={toggleSound}
+            />
+        )}
+
+        {!loading && <ScrollIndicator />}
+
+        <main className="relative z-10 min-h-screen bg-black text-white">
+            <Hero />
+            <Intro />
+            <Rooms />
+            <Welcome />
+            <Experiences />
+            <Reels />
+            <Reviews />
+        </main>
+
+        <Footer />
+
+        {loading && (
+            <Preloader
+                onEnter={(withSound) => withSound && playAudio()}
+                onComplete={() => {
+                    sessionStorage.setItem("preloaderShown", "true");
+                    setLoading(false);
+                }}
+            />
+        )}
     </>
-  );
+);
 }
