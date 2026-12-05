@@ -97,10 +97,10 @@ export default function Preloader({ onEnter, onComplete }) {
             .fromTo(
                 q(".wipe"),
                 { clipPath: "polygon(0% 0%, 170% 0%, 0% 250%)" },
-                { clipPath: "polygon(0% 0%, 0% 0%, 0% 0%)", duration: 1, ease: "none" }
+                { clipPath: "polygon(0% 0%, 0% 0%, 0% 0%)", duration: 2.5, ease: "none" }
             )
             .to(q(".choice"), { autoAlpha: 0, duration: 0.3 }, 0.5)
-            .to(q(".keyhole"), { scale: 30, duration: 1.6, ease: "power3.in" }, 0.9)
+            .to(q(".keyhole"), { scale: 30, duration: 1.6, ease: "power3.in" }, 2)
             .to(root.current, { autoAlpha: 0, duration: 0.5 }, "-=0.4");
     };
 
